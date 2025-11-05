@@ -1,0 +1,85 @@
+/* ===== Reveal Animation ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Scroll To Top Button ===== */
+#scrollTopBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 55px;
+  height: 55px;
+  background: linear-gradient(135deg, #ff512f, #f09819); /* أحمر - برتقالي */
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 26px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(255, 81, 47, 0.4);
+  opacity: 0;
+  transform: translateY(20px) scale(0.9);
+  pointer-events: none;
+  transition: all 0.4s ease;
+  z-index: 1000;
+}
+
+/* عند الظهور */
+#scrollTopBtn.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* عند المرور بالماوس */
+#scrollTopBtn:hover {
+  background: linear-gradient(135deg, #ff7b00, #ff3300);
+  box-shadow: 0 8px 25px rgba(255, 115, 0, 0.6);
+  transform: scale(1.1);
+}
+
+/* حركة السهم */
+#scrollTopBtn::before {
+  content: "↑";
+  animation: bounceArrow 1.2s infinite;
+}
+
+@keyframes bounceArrow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ===== Navbar Hide on Scroll ===== */
+#navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(20, 20, 20, 0.9);
+  padding: 15px 0;
+  z-index: 999;
+  transition: top 0.4s ease, background-color 0.3s ease;
+}
+
+#navbar.hide {
+  top: -80px; /* اختفي بسلاسة */
+}
+
+#navbar:hover {
+  top: 0;
+  background: rgba(30, 30, 30, 0.95);
+}
